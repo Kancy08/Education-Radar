@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="EduRadar shows how many children enter primary school, secondary school and university in every country, so support reaches the systems that need it most.">
+<meta name="theme-color" content="#051F20">
+<title>EduRadar | Global Education Radar</title>
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="preload" href="fonts/sora-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#/explore" aria-label="EduRadar home">
+      <span data-mark></span>
+      <span class="wordmark-text">Edu<b>Radar</b></span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="#/explore" data-nav="explore">Explore</a>
+      <a href="#/countries" data-nav="countries">Countries</a>
+      <a href="#/about" data-nav="about">About</a>
+      <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <section class="page" id="page-explore" aria-labelledby="explore-h1">
+    <div class="hero">
+      <div class="hero-art-box" data-radar></div>
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Global Education Radar</p>
+        <h1 id="explore-h1" tabindex="-1">Direct support to the classrooms that need it most</h1>
+        <p class="lede">EduRadar tracks how many children enter primary school, secondary school and university in every country, so donors, NGOs and ministries can see where help will change the most.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#/countries">Browse countries</a>
+          <a class="btn btn--ghost" href="#/about">About EduRadar</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap page-body" id="explore-body"></div>
+  </section>
+
+  <section class="page" id="page-countries" hidden aria-labelledby="countries-h1">
+    <div class="hero">
+      <div class="hero-art-box" data-radar></div>
+      <div class="wrap hero-inner hero-inner--compact">
+        <h1 id="countries-h1" tabindex="-1">Browse countries and their education systems</h1>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="toolbar">
+        <div class="field">
+          <label class="field-label" for="rank-search">Search</label>
+          <input class="text-input" id="rank-search" type="search" placeholder="Search by country name" autocomplete="off">
+        </div>
+        <div class="filter-row" id="filter-row" role="group" aria-label="Priority group"></div>
+        <p class="note legend-note" id="legend-note"></p>
+      </div>
+      <p class="table-hint">Select any country to open its enrolment graph, figures and recommended priorities.</p>
+      <div class="table-wrap">
+        <table class="rank-table">
+          <caption class="sr-only">Education indicators by country. Use the column buttons to sort.</caption>
+          <colgroup>
+            <col>
+            <col class="col-group">
+            <col class="col-num">
+            <col class="col-num">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="ascending">
+                <button type="button" class="th-btn" data-key="name">Country
+                  <svg class="sort-icon" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 1.5 8.5 8h-7Z"></path></svg>
+                </button>
+              </th>
+              <th scope="col" aria-sort="none">
+                <button type="button" class="th-btn" data-key="group">Group
+                  <svg class="sort-icon" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 1.5 8.5 8h-7Z"></path></svg>
+                </button>
+              </th>
+              <th scope="col" aria-sort="none" class="num-head">
+                <button type="button" class="th-btn th-btn--num" data-key="dropoff">Drop&#8209;off
+                  <svg class="sort-icon" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 1.5 8.5 8h-7Z"></path></svg>
+                </button>
+              </th>
+              <th scope="col" aria-sort="none" class="num-head">
+                <button type="button" class="th-btn th-btn--num" data-key="lays">Learning years
+                  <svg class="sort-icon" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M5 1.5 8.5 8h-7Z"></path></svg>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="rank-body"></tbody>
+        </table>
+      </div>
+      <p class="note" id="rank-count"></p>
+    </div>
+  </section>
+
+  <section class="page" id="page-country" hidden aria-labelledby="country-h1">
+    <div class="hero">
+      <div class="hero-art-box" data-radar></div>
+      <div class="wrap hero-inner hero-inner--compact" id="country-hero"></div>
+    </div>
+    <div class="wrap page-body" id="country-body"></div>
+  </section>
+
+  <section class="page" id="page-about" hidden aria-labelledby="about-h1">
+    <div class="hero about-hero">
+      <div class="hero-art-box" data-radar></div>
+      <div class="wrap hero-inner hero-inner--compact">
+        <h1 id="about-h1" tabindex="-1">About EduRadar</h1>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="about-section about-copy">
+        <h2 class="about-title">Why EduRadar exists</h2>
+        <p>In many countries, children start school full of promise and quietly disappear from the system before they finish. The countries that lose the most children are often the least visible to the people who could help.</p>
+        <p>EduRadar was built to change that. It puts every country's education system on one radar, from the share of children in primary school to those who reach university, so that countries without a strong education system are noticed and receive the helping hands they deserve.</p>
+      </div>
+      <div class="team-head">
+        <h2 class="about-title">The team behind EduRadar</h2>
+      </div>
+      <p class="team-sub">Team Proxy, 10Alytics Global Hackathon 2026</p>
+      <div class="team-grid">
+        <article class="member">
+          <div class="avatar" data-avatar>
+            <span class="avatar-initials">BC</span>
+            <img src="assets/benson.png" alt="Portrait of Benson Dara Chukwunalu" width="88" height="88">
+          </div>
+          <div>
+            <h3 class="member-name">Benson Dara Chukwunalu</h3>
+            <p class="member-role">Team Lead and Front-End Engineer</p>
+            <p class="member-bio">Led the team and designed and built the front end, from the page structure to the visuals.</p>
+          </div>
+        </article>
+        <article class="member">
+          <div class="avatar" data-avatar>
+            <span class="avatar-initials">NN</span>
+            <img src="assets/nelisiwe.png" alt="Portrait of Nelisiwe Ngqeme" width="88" height="88">
+          </div>
+          <div>
+            <h3 class="member-name">Nelisiwe Ngqeme</h3>
+            <p class="member-role">Back-End Engineer and Data Analyst</p>
+            <p class="member-bio">Responsible for the data behind EduRadar and the systems that serve it.</p>
+          </div>
+        </article>
+        <article class="member">
+          <div class="avatar" data-avatar>
+            <span class="avatar-initials">KA</span>
+            <img src="assets/kehinde.png" alt="Portrait of Kehinde Gabriel Adigun" width="88" height="88">
+          </div>
+          <div>
+            <h3 class="member-name">Kehinde Gabriel Adigun</h3>
+            <p class="member-role">Front-End Engineer</p>
+            <p class="member-bio">Builds and refines the interface that people use to explore the data.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-terms" hidden aria-labelledby="terms-h1">
+    <div class="hero">
+      <div class="hero-art-box" data-radar></div>
+      <div class="wrap hero-inner hero-inner--compact">
+        <h1 id="terms-h1" tabindex="-1">Terms of Service</h1>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="legal">
+        <p>EduRadar is a free, read-only information service. By using it you agree to these terms.</p>
+        <h2>Information only</h2>
+        <p>The figures on EduRadar come from third-party sources, mainly the World Bank and the UNESCO Institute for Statistics, and are shown as published. They describe national averages and can lag the current situation. EduRadar does not guarantee that they are complete, current or error-free, and they are not professional, financial or policy advice. Please confirm important figures with the original source before you rely on them.</p>
+        <h2>Priority groups</h2>
+        <p>Priority groups are a way to organise countries by patterns in the data. They are not rankings of worth, and they do not decide who should or should not receive support.</p>
+        <h2>Use of the service</h2>
+        <p>You may use and share EduRadar for lawful purposes. Please do not attempt to disrupt the service or misrepresent its data. EduRadar is provided as is, without warranties, and may change or be withdrawn at any time.</p>
+        <p class="updated note">Last updated November 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-privacy" hidden aria-labelledby="privacy-h1">
+    <div class="hero">
+      <div class="hero-art-box" data-radar></div>
+      <div class="wrap hero-inner hero-inner--compact">
+        <h1 id="privacy-h1" tabindex="-1">Privacy Policy</h1>
+      </div>
+    </div>
+    <div class="wrap page-body">
+      <div class="legal">
+        <p>EduRadar is built to be used without giving anything away.</p>
+        <h2>What we collect</h2>
+        <p>Nothing. EduRadar has no accounts, no forms and no analytics, and it does not set cookies or ask for personal information. The search box on the Countries page works entirely in your browser and what you type is never sent anywhere.</p>
+        <h2>Hosting</h2>
+        <p>Like any website, the service that hosts EduRadar may keep standard technical logs, such as IP addresses and request times, for security and reliability. We do not use these logs to identify visitors.</p>
+        <h2>Changes</h2>
+        <p>If EduRadar ever collects information, this policy will be updated first and the change will be shown here.</p>
+        <p class="updated note">Last updated November 2026.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="footer-brand" href="#/explore"><span data-mark></span><span>Edu<b>Radar</b></span></a>
+      <p class="footer-copy">&copy; 2026 EduRadar. All rights reserved.</p>
+    </div>
+    <div class="socials" role="group" aria-label="Social media, coming soon">
+      <button class="social-btn" type="button" data-social="Instagram" aria-label="Instagram, coming soon">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.8"></circle><circle cx="17.1" cy="6.9" r="1.15" fill="currentColor"></circle></svg>
+      </button>
+      <button class="social-btn" type="button" data-social="Facebook" aria-label="Facebook, coming soon">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.7V21z"></path></svg>
+      </button>
+      <button class="social-btn" type="button" data-social="X" aria-label="X, coming soon">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.8 3.5h3l-6.6 7.5 7.8 10h-6.1l-4.8-6.2-5.4 6.2h-3l7.1-8.1L3.5 3.5h6.2l4.3 5.7zm-1 16.1h1.7L8.1 5.3H6.3z"></path></svg>
+      </button>
+    </div>
+    <nav class="footer-links" aria-label="Legal">
+      <a href="#/terms">Terms</a>
+      <a href="#/privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast" aria-hidden="true"></div>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
+
+<script src="countries.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
